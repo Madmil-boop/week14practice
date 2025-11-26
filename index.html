@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="style.css" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet Application </title>
+<style>
+  
+</style>
+</head>
+    
+<body>
+
+<h2>Change Background Color</h2>
+
+
+
+
+        <label for="color">Color:</label>
+        <input type="color" id="colorInput" name="color" required>
+
+
+  
+  <button onclick="changeColor()">Change Color</button>
+  
+
+
+</body>
+
+<script>
+    function changeColor()
+    {
+            const color = document.getElementById('colorInput').value;
+            document.body.style.backgroundColor = color;
+    }
+</script>
+
+</html>
