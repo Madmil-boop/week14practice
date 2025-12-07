@@ -4,36 +4,77 @@
 <meta charset="UTF-8">
 <link href="style.css" rel="stylesheet">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pet Application </title>
+<title>Work Please</title>
 <style>
   
-</style>
+</style> //dosn't work help
 </head>
     
 <body>
 
-<h2>Change Background Color</h2>
+    <h1>Make Changes</h1>
 
+<form id="elementForm">
+    <label for="textInput">Text:</label>
+    <input type="text" id="textInput" placeholder="Enter text">
 
+        <!-- <label for="color">Color:</label>
+        <input type="color" id="colorInput" name="color" required> -->
 
-
-        <label for="color">Color:</label>
-        <input type="color" id="colorInput" name="color" required>
-
+        <label for="ElementType">Element Type</label>
+        <select id="elementType" >
+            <option value="h1">H1</option>
+            <option value="h2">H2</option>
+            <option value="p">Paragraph</option>
+        </select>
+        <p class="error" id="errorMsg"> Please enter text before simiting</p>
 
   
-  <button onclick="changeColor()">Change Color</button>
+  <button onclick="submit()">Change elements</button>
+</form>
+
+<h1 >Output Area</h1>
+<div id="output">
+        
+</div>
   
 
 
-</body>
 
 <script>
-    function changeColor()
-    {
-            const color = document.getElementById('colorInput').value;
-            document.body.style.backgroundColor = color;
+    function submit() {
+        const output = getElementById("output");
+        const form = getElementById("elementForm");
+        const errorMsg = getElementById("errorMsg");
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+        });
+
+        const text = document.getElementById("textInput").value;
+        const type = document.getElementById("elementType").value.trim();
+
+            if (text == " ") {
+                errorMsg.style.display = "block";
+                return;
+            } else {
+                errorMsg.style.display = "none";
+            }
+
+
+            const newEL = document.createElement(type);
+
+            //document.getElementById("output").appendChild(newEL);
+            newEL.textContent = text;
+            document.getElementById("output").appendChild(newEL);
+            // newEL.style.color = color;
+
+
+            document.getElementById("elementForm").value = "";
     }
+
+
 </script>
+</body>
 
 </html>
